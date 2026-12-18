@@ -343,15 +343,23 @@ export function bootFachwerkGenerator(): void {
                       <select id="gableStyle-${i}" class="floor-select"></select>
                   </div>
                   <div class="grid grid-cols-2 gap-2 mb-1 pt-1">
-                      <div><label class="control-label"><span>Neigung</span><span id="gablePitchVal-${i}" class="control-value">${parseFloat(sPitch).toFixed(1)}</span></label><input type="range" id="gablePitch-${i}" min="0.5" max="2.5" step="0.1" value="${sPitch}" class="w-full"></div>
-                      <div><label class="control-label"><span>Etagen (Horiz.)</span><span id="gableTiersVal-${i}" class="control-value">${sTiers}</span></label><input type="range" id="gableTiers-${i}" min="1" max="4" step="1" value="${sTiers}" class="w-full"></div>
+                      <div><label class="control-label"><span>Neigung</span><span id="gablePitchVal-${i}" class="control-value"></span></label><input type="range" id="gablePitch-${i}" min="0.5" max="2.5" step="0.1" class="w-full"></div>
+                      <div><label class="control-label"><span>Etagen (Horiz.)</span><span id="gableTiersVal-${i}" class="control-value"></span></label><input type="range" id="gableTiers-${i}" min="1" max="4" step="1" class="w-full"></div>
                   </div>
                   <div id="gableStepCont-${i}" class="grid grid-cols-2 gap-2 mb-1 pt-1 border-t border-emerald-100 ${ (sShape==='stufe'||sShape==='barock') ? '' : 'hidden' }">
-                      <div><label class="control-label text-emerald-700"><span>Stufen</span><span id="gableStepsVal-${i}" class="control-value">${sSteps}</span></label><input type="range" id="gableSteps-${i}" min="1" max="12" step="1" value="${sSteps}" class="w-full"></div>
-                      <div><label class="control-label text-emerald-700"><span>Höhe</span><span id="gableStepHVal-${i}" class="control-value">${sStepH}</span></label><input type="range" id="gableStepHeight-${i}" min="0.1" max="1.5" step="0.05" value="${sStepH}" class="w-full"></div>
+                      <div><label class="control-label text-emerald-700"><span>Stufen</span><span id="gableStepsVal-${i}" class="control-value"></span></label><input type="range" id="gableSteps-${i}" min="1" max="12" step="1" class="w-full"></div>
+                      <div><label class="control-label text-emerald-700"><span>Höhe</span><span id="gableStepHVal-${i}" class="control-value"></span></label><input type="range" id="gableStepHeight-${i}" min="0.1" max="1.5" step="0.05" class="w-full"></div>
                   </div>
               `;
               gableControlsContainer.appendChild(gableCard);
+              document.getElementById(`gablePitchVal-${i}`).textContent = parseFloat(sPitch).toFixed(1);
+              document.getElementById(`gablePitch-${i}`).value = sPitch;
+              document.getElementById(`gableTiersVal-${i}`).textContent = sTiers;
+              document.getElementById(`gableTiers-${i}`).value = sTiers;
+              document.getElementById(`gableStepsVal-${i}`).textContent = sSteps;
+              document.getElementById(`gableSteps-${i}`).value = sSteps;
+              document.getElementById(`gableStepHVal-${i}`).textContent = sStepH;
+              document.getElementById(`gableStepHeight-${i}`).value = sStepH;
               generateSelectOptions(document.getElementById(`gableStyle-${i}`), sStyle, false, true, false);
               document.getElementById(`gableShape-${i}`).addEventListener('change', (e) => { const cont = document.getElementById(`gableStepCont-${i}`); if(e.target.value === 'stufe' || e.target.value === 'barock') cont.classList.remove('hidden'); else cont.classList.add('hidden'); updateAndGenerate(); });
               ['gableMat-', 'gableStyle-', 'gablePitch-', 'gableSteps-', 'gableStepHeight-', 'gableTiers-'].forEach(prefix => document.getElementById(`${prefix}${i}`).addEventListener('input', (e) => { if(prefix==='gablePitch-') updateVal(`gablePitchVal-${i}`, parseFloat(e.target.value).toFixed(1)); if(prefix==='gableSteps-') updateVal(`gableStepsVal-${i}`, e.target.value); if(prefix==='gableStepHeight-') updateVal(`gableStepHVal-${i}`, parseFloat(e.target.value).toFixed(2)); if(prefix==='gableTiers-') updateVal(`gableTiersVal-${i}`, e.target.value); updateAndGenerate(); }));
@@ -477,10 +485,10 @@ export function bootFachwerkGenerator(): void {
                       </select>
                   </div>
                   <div class="grid grid-cols-2 gap-2 items-end">
-                      <div><label class="control-label"><span>Höhe</span><span id="hVal-${i}" class="control-value">${parseFloat(h).toFixed(1)}x</span></label><input type="range" id="floorHeight-${i}" min="0.5" max="6.0" step="0.1" value="${h}" class="w-full"></div>
-                      ${i>0 ? `<div><label class="control-label"><span>Vorkragung</span><span id="oVal-${i}" class="control-value">${oh}</span></label><input type="range" id="overHang-${i}" min="0" max="200" value="${oh}" class="w-full"></div>
+                      <div><label class="control-label"><span>Höhe</span><span id="hVal-${i}" class="control-value"></span></label><input type="range" id="floorHeight-${i}" min="0.5" max="6.0" step="0.1" class="w-full"></div>
+                      ${i>0 ? `<div><label class="control-label"><span>Vorkragung</span><span id="oVal-${i}" class="control-value"></span></label><input type="range" id="overHang-${i}" min="0" max="200" class="w-full"></div>
                       <div class="mt-1 pt-1 border-t border-slate-100 col-span-2 grid grid-cols-2 gap-2">
-                          <div><label class="control-label text-emerald-600"><span>Dekor-Höhe</span><span id="decHVal-${i}" class="control-value">${decH}</span></label><input type="range" id="decorHeight-${i}" min="10" max="150" value="${decH}" class="w-full"></div>
+                          <div><label class="control-label text-emerald-600"><span>Dekor-Höhe</span><span id="decHVal-${i}" class="control-value"></span></label><input type="range" id="decorHeight-${i}" min="10" max="150" class="w-full"></div>
                           <div><label class="control-label">Dekor & Füllung</label>
                               <div class="flex gap-1">
                                   <select id="floorDecor-${i}" class="floor-select m-0 flex-1">
@@ -495,7 +503,7 @@ export function bootFachwerkGenerator(): void {
                   </div>
                   <div id="archContainer-${i}" class="mt-1 pt-1 border-t border-slate-100 ${st !== 'stein_bogen' ? 'hidden' : ''}">
                       <div class="grid grid-cols-2 gap-2">
-                          <div><label class="control-label text-amber-600"><span>Bögen</span><span id="arcVal-${i}" class="control-value">${arc}</span></label><input type="range" id="archCount-${i}" min="1" max="12" value="${arc}" class="w-full"></div>
+                          <div><label class="control-label text-amber-600"><span>Bögen</span><span id="arcVal-${i}" class="control-value"></span></label><input type="range" id="archCount-${i}" min="1" max="12" class="w-full"></div>
                           <div><label class="control-label text-amber-600">Form</label>
                               <select id="archType-${i}" class="floor-select m-0">
                                   <option value="rund" ${arcT==='rund'?'selected':''}>Rund</option>
@@ -507,6 +515,16 @@ export function bootFachwerkGenerator(): void {
                   </div>
               `;
               floorControlsContainer.prepend(floorCard);
+              document.getElementById(`hVal-${i}`).textContent = `${parseFloat(h).toFixed(1)}x`;
+              document.getElementById(`floorHeight-${i}`).value = h;
+              if (i > 0) {
+                  document.getElementById(`oVal-${i}`).textContent = oh;
+                  document.getElementById(`overHang-${i}`).value = oh;
+                  document.getElementById(`decHVal-${i}`).textContent = decH;
+                  document.getElementById(`decorHeight-${i}`).value = decH;
+              }
+              document.getElementById(`arcVal-${i}`).textContent = arc;
+              document.getElementById(`archCount-${i}`).value = arc;
               generateSelectOptions(document.getElementById(`floorStyle-${i}`), st, false, false, false);
           }
           for (let i = 0; i < rows; i++) {

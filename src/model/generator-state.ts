@@ -210,15 +210,23 @@ function toFiniteNumber(value: unknown, fallback: number): number {
   return Number.isFinite(numeric) ? numeric : fallback;
 }
 
+function toNumericString(value: unknown, fallback: string): string {
+  if (value === undefined || value === null || (typeof value === 'string' && value.trim() === '')) {
+    return fallback;
+  }
+  const numeric = toFiniteNumber(value, Number.NaN);
+  return Number.isFinite(numeric) ? String(numeric) : fallback;
+}
+
 function normalizeFloorState(input: Partial<FloorState>): FloorState {
   return {
     ...input,
     style: toStringValue(input.style, 'skelett'),
     material: normalizeSelectValue(input.material, floorMaterialOptions, 'plaster'),
-    height: toStringValue(input.height, '1.7'),
-    overhang: toStringValue(input.overhang, '0'),
-    decorH: toStringValue(input.decorH, '30'),
-    arches: toStringValue(input.arches, '4'),
+    height: toNumericString(input.height, '1.7'),
+    overhang: toNumericString(input.overhang, '0'),
+    decorH: toNumericString(input.decorH, '30'),
+    arches: toNumericString(input.arches, '4'),
     archType: normalizeSelectValue(input.archType, archShapeOptions, 'rund'),
     turret: toStringValue(input.turret, 'none'),
     oriel: toStringValue(input.oriel, 'none'),
@@ -234,10 +242,10 @@ function normalizeGableState(input: Partial<GableState>): GableState {
     shape: normalizeSelectValue(input.shape, gableShapeOptions, 'sattel'),
     mat: normalizeSelectValue(input.mat, gableMaterialOptions, 'plaster'),
     style: toStringValue(input.style, 'fachwerk_classic'),
-    pitch: toStringValue(input.pitch, '1.2'),
-    steps: toStringValue(input.steps, '5'),
-    stepHeight: toStringValue(input.stepHeight ?? input.stepH, '0.95'),
-    tiers: toStringValue(input.tiers, '2')
+    pitch: toNumericString(input.pitch, '1.2'),
+    steps: toNumericString(input.steps, '5'),
+    stepHeight: toNumericString(input.stepHeight ?? input.stepH, '0.95'),
+    tiers: toNumericString(input.tiers, '2')
   };
 }
 
